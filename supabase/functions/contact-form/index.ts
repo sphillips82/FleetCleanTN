@@ -94,8 +94,9 @@ Deno.serve(async (req: Request) => {
         "Authorization": `Bearer ${resendApiKey}`,
       },
       body: JSON.stringify({
-        from: "FleetCleanTN <sales@fleetcleantn.com>",
-        to: ["quote@fleetcleantn.com"],
+        from: "FleetCleanTN <sales@getfleetcleantn.com>",
+        to: ["sales@getfleetcleantn.com"],
+        replyTo: formData.email,
         subject: "New Fleet Quote Request",
         html: `
           <h2>New Fleet Quote Request - FleetCleanTN</h2>
@@ -123,9 +124,25 @@ Deno.serve(async (req: Request) => {
       }
 
       return new Response(
-        JSON.stringify({ success: false, message: `Email error: ${errorMessage}` }),
+        JSON.stringify({ success: false, message: `Email delivery failed: ${errorMessage}` }),
         {
-          status: 500,
+          status: 502,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+          },
+        }
+      );
+    }
+
+    // Confirm Resend accepted the email for delivery
+    const deliveryResult = await emailResponse.json();
+    if (!deliveryResult.id) {
+      console.error("Resend accepted request but no delivery id returned:", deliveryResult);
+      return new Response(
+        JSON.stringify({ success: false, message: "Email delivery could not be confirmed. Please call (629) 209-9274." }),
+        {
+          status: 502,
           headers: {
             ...corsHeaders,
             "Content-Type": "application/json",

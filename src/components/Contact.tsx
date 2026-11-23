@@ -44,14 +44,26 @@ export default function Contact() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
         },
         body: JSON.stringify(formData),
       });
 
+      if (!response.ok) {
+        let serverMessage = '';
+        try {
+          const errorData = await response.json();
+          serverMessage = errorData.message || '';
+        } catch {
+          serverMessage = `Request failed (${response.status}).`;
+        }
+        throw new Error(serverMessage || 'Failed to send message');
+      }
+
       const data = await response.json();
 
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Failed to send message');
+      if (!data.success) {
+        throw new Error(data.message || 'The server could not deliver your message.');
       }
 
       setSubmitStatus('success');
@@ -70,7 +82,7 @@ export default function Contact() {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
       const errorMsg = error instanceof Error ? error.message : 'Failed to send message.';
-      setErrorMessage(`${errorMsg} Please call (629) 209-9274 or email quote@fleetcleantn.com directly.`);
+      setErrorMessage(`${errorMsg} Please call (629) 209-9274 or email sales@getfleetcleantn.com directly.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -115,8 +127,8 @@ export default function Contact() {
                 <Mail className="w-6 h-6 text-blue-600" />
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Email Us</h3>
-              <a href="mailto:quote@fleetcleantn.com" className="text-blue-600 hover:text-blue-700 font-medium break-all">
-                quote@fleetcleantn.com
+              <a href="mailto:sales@getfleetcleantn.com" className="text-blue-600 hover:text-blue-700 font-medium break-all">
+                sales@getfleetcleantn.com
               </a>
             </div>
 
