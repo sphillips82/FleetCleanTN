@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
 
 export default function Contact() {
@@ -14,6 +14,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const leadEventSent = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,6 +77,14 @@ export default function Contact() {
         message: '',
         honeypot: '',
       });
+
+      if (!leadEventSent.current && typeof window.gtag === 'function') {
+        leadEventSent.current = true;
+        window.gtag('event', 'generate_lead', {
+          currency: 'USD',
+          value: 1,
+        });
+      }
 
       setTimeout(() => setSubmitStatus('idle'), 5000);
     } catch (error) {
