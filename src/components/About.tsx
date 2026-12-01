@@ -70,7 +70,10 @@ export default function About() {
             <div className="relative bg-white rounded-3xl overflow-hidden shadow-2xl">
               <img
                 src="/1000_f_908633143_lfrg9khi6qqu5brer7xbdrgqxokteint-2.jpg"
-                alt="Professional fleet washing service"
+                alt="FleetCleanTN pressure washing a commercial truck"
+                loading="lazy"
+                width={800}
+                height={500}
                 className="w-full h-[500px] object-cover"
               />
             </div>

@@ -41,3 +41,12 @@
 - **Resend sender domain verification**: `sales@getfleetcleantn.com` must be verified as a sender domain in the Resend dashboard; if not verified, Resend rejects outbound emails before delivery. Cannot verify from code — user must confirm in Resend account.
 - Assumption: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set in the deployed frontend environment (local `.env` exists, but production env vars need confirmation).
 - Assumption: User will verify `generate_lead` appears in GA4 DebugView or Realtime after a successful live test submission.
+## SEO implementation (Dec 2026)
+
+- **index.html**: Title/meta description updated to "Mobile Fleet Washing Nashville TN | Fleet Clean TN" (per user-supplied copy); OG/Twitter tags matched. LocalBusiness JSON-LD moved into `@graph` array with WebSite and FAQPage (mirrors visible FAQ content); fabricated address/geo/openingHours removed from schema; email corrected to sales@getfleetcleantn.com. GA4 tag, canonical, geo tags, GSC verification all preserved.
+- **sitemap.xml**: Removed invalid hash-anchor URLs (#services/#about/#contact); single canonical homepage URL remains.
+- **robots.txt**: Already correct — untouched.
+- **Gallery.tsx / About.tsx**: Added loading="lazy" + width/height to below-fold images to reduce layout shift; alt text made more descriptive.
+- **Protected, unchanged**: contact form + edge function, Resend delivery, generate_lead GA4 event, phone (629) 209-9274, sales@getfleetcleantn.com links, design/layout.
+- **Known limitation (reported, not fixed)**: Site is a client-side rendered SPA — meaningful content is not in the initial HTML response. Lowest-risk future fix would be pre-rendering or SSG, but that requires a framework change explicitly out of scope this phase.
+- **Future phase candidates**: dedicated service/location pages (would then need sitemap + BreadcrumbList entries), Google Business Profile, customer review acquisition.
