@@ -50,3 +50,11 @@
 - **Protected, unchanged**: contact form + edge function, Resend delivery, generate_lead GA4 event, phone (629) 209-9274, sales@getfleetcleantn.com links, design/layout.
 - **Known limitation (reported, not fixed)**: Site is a client-side rendered SPA — meaningful content is not in the initial HTML response. Lowest-risk future fix would be pre-rendering or SSG, but that requires a framework change explicitly out of scope this phase.
 - **Future phase candidates**: dedicated service/location pages (would then need sitemap + BreadcrumbList entries), Google Business Profile, customer review acquisition.
+
+## Phase 3: Static pre-rendering (Dec 2026)
+
+- **Approach**: Build-time pre-rendering using Vite's built-in `ssrLoadModule` — zero new dependencies, no framework migration. `prerender.mjs` renders routes to static HTML injected into dist/index.html after `vite build`.
+- **Files**: `prerender.mjs` (new), `src/entry-server.tsx` (new, uses StaticRouter from `react-router` — not `/react-router-dom/server`, which v7 doesn't export), `src/main.tsx` (createRoot → hydrateRoot + BrowserRouter), `src/App.tsx` (Router moved out of App to entry points; `react-router-dom` → `react-router` imports for SSR compat), `package.json` (build script now `vite build && node prerender.mjs`).
+- **Result**: dist/index.html now contains ~38KB of real crawlable content (H1, services, service areas, FAQ Q&A, contact links, JSON-LD, GA4 tag) without JS execution. React hydrates client-side; interactivity preserved.
+- **Phase 4 ready**: Add future service page routes to the `routes` array in `prerender.mjs` to pre-render them — each gets its own static HTML file for independent indexing.
+- **Note**: `npm run typecheck` reports pre-existing unused-import errors in Footer/Hero/Services (unrelated, existed before this phase).
