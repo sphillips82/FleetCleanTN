@@ -1,6 +1,9 @@
 import { Truck, Droplets, Sparkles, Shield, Clock, MapPin } from 'lucide-react';
+import { services } from '../data/services';
 
-const services = [
+const serviceLinks = services.map((s) => ({ slug: s.slug, label: s.navLabel }));
+
+const serviceCards = [
   {
     icon: Truck,
     title: 'Fleet Truck Washing',
@@ -40,7 +43,7 @@ export default function Services() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service, index) => {
+          {serviceCards.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
@@ -72,6 +75,22 @@ export default function Services() {
               Request Fleet Quote
             </button>
           </div>
+        </div>
+
+        <div className="mt-16 max-w-4xl mx-auto text-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-6">Explore Our Fleet Washing Services</h3>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {serviceLinks.map((s) => (
+              <li key={s.slug}>
+                <a
+                  href={`/${s.slug}/`}
+                  className="block bg-white border border-gray-200 rounded-lg px-4 py-3 text-gray-800 hover:border-blue-400 hover:text-blue-700 transition-colors"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

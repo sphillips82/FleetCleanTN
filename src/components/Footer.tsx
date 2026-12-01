@@ -1,4 +1,5 @@
 import { Truck, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { services } from '../data/services';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -45,9 +46,13 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold text-lg mb-6">Services</h3>
             <ul className="space-y-3">
-              <li>Fleet Truck Washing</li>
-              <li>Trailer Washing</li>
-              <li>Scheduled Fleet Washing</li>
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <a href={`/${s.slug}/`} className="hover:text-blue-400 transition-colors">
+                    {s.navLabel}
+                  </a>
+                </li>
+              ))}
               <li>On-Site Mobile Service</li>
             </ul>
           </div>
