@@ -1,5 +1,6 @@
 import { Truck, Phone, Mail, MapPin, Clock } from 'lucide-react';
 import { services } from '../data/services';
+import { locations } from '../data/locations';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -7,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-gray-300">
       <div className="container mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
           <div>
             <div className="mb-6">
               <img src="/fleetcleantn(logo_no_backdrop).png" alt="FleetClean TN" className="h-24 w-auto object-contain" />
@@ -23,6 +24,11 @@ export default function Footer() {
               <li>
                 <a href="#services" className="hover:text-blue-400 transition-colors">
                   Services
+                </a>
+              </li>
+              <li>
+                <a href="/service-areas/" className="hover:text-blue-400 transition-colors">
+                  Service Areas
                 </a>
               </li>
               <li>
@@ -53,7 +59,24 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
-              <li>On-Site Mobile Service</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-white font-bold text-lg mb-6">Service Areas</h3>
+            <ul className="space-y-3">
+              <li>
+                <a href="/service-areas/" className="hover:text-blue-400 transition-colors">
+                  All Service Areas
+                </a>
+              </li>
+              {locations.map((l) => (
+                <li key={l.slug}>
+                  <a href={`/${l.slug}/`} className="hover:text-blue-400 transition-colors">
+                    {l.cityName}, TN
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

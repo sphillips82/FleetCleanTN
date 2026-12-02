@@ -522,6 +522,90 @@ export const services: ServiceData[] = [
     schemaDescription:
       'Wastewater reclaim and responsible wash-water management for fleet washing in Nashville and Middle Tennessee. Site-specific review before service.',
   },
+  {
+    slug: 'commercial-van-washing',
+    navLabel: 'Commercial Van Washing',
+    title: 'Commercial Van Washing Nashville TN | Cargo & Fleet Vans | Fleet Clean TN',
+    metaDescription:
+      'Commercial van washing in Nashville and Middle Tennessee. Fleet Clean TN washes cargo vans, delivery vans and service fleets on-site. Free quote: (629) 209-9274.',
+    h1: 'Commercial Van Washing in Nashville & Middle Tennessee',
+    overview: [
+      'Commercial vans work harder than almost any other vehicle in a fleet — daily routes, job sites, and customer stops leave them coated in road grime, brake dust, and worksite dirt. Fleet Clean TN washes commercial vans on-site across Nashville and Middle Tennessee, so your vans are clean without losing a day of route time at a wash facility.',
+      'Whether you run a few cargo vans or a full delivery fleet, we build washing around your schedule. Clean vans keep your company name readable on every street, protect the vehicle finish, and make drivers feel better about the rig they show up in.',
+    ],
+    vehicleTypes: [
+      'Cargo vans and sprinter vans',
+      'Delivery and step vans',
+      'Contractor and service vans',
+      'Utility and telecom fleets',
+      'Passenger and shuttle vans',
+    ],
+    benefits: [
+      {
+        title: 'Washed at your lot',
+        text: 'Vans stay parked at your facility while we clean them. No routing vans to a wash bay or pulling them off delivery schedules.',
+      },
+      {
+        title: 'Route-ready every morning',
+        text: 'We schedule around your dispatch — off-hours or between runs — so drivers start each day with clean vehicles.',
+      },
+      {
+        title: 'Readable branding',
+        text: 'Vans are moving advertisements. Washing keeps lettering, wraps, and company graphics legible on every street.',
+      },
+      {
+        title: 'Fits small and large fleets',
+        text: 'From a handful of service vans to full delivery operations, we scale the washing plan to your vehicle count.',
+      },
+    ],
+    process: [
+      {
+        title: 'Request a quote',
+        text: 'Call (629) 209-9274 or use the quote form. Tell us how many vans you run and where they are parked.',
+      },
+      {
+        title: 'Confirm scope and schedule',
+        text: 'We provide a customized quote and set one-time or recurring dates that fit your routes.',
+      },
+      {
+        title: 'On-site van washing',
+        text: 'We arrive at your lot with all washing equipment and clean your vans where they are parked.',
+      },
+      {
+        title: 'Keep them clean',
+        text: 'Continue as-needed or set a recurring schedule so your whole van fleet stays consistently presentable.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Do you wash cargo and sprinter vans?',
+        answer:
+          'Yes. We wash cargo vans, sprinter vans, delivery vans, and service vans on-site for businesses across Nashville and Middle Tennessee.',
+      },
+      {
+        question: 'Can you wash vans with company wraps or graphics?',
+        answer:
+          'Yes. Regular washing is actually good for wraps and graphics — it keeps them clean and readable. We use washing methods appropriate for wrapped vehicles and discuss the details during your quote.',
+      },
+      {
+        question: 'We only have a few vans. Is that enough?',
+        answer:
+          'Yes. We work with fleets of all sizes, including businesses that operate just a handful of vans. Fleet size shapes the quote, not whether we can help.',
+      },
+      {
+        question: 'Can van washing be bundled with other fleet vehicles?',
+        answer:
+          'Yes, and it usually should be. If you also run trucks or trailers, washing everything in one on-site visit is the most efficient approach.',
+      },
+      {
+        question: 'How do I get a van washing quote?',
+        answer:
+          'Call (629) 209-9274 or submit the quote request form. We provide free customized quotes for commercial van washing.',
+      },
+    ],
+    schemaDescription:
+      'Commercial van washing in Nashville and Middle Tennessee. On-site washing for cargo vans, delivery vans and service fleets.',
+  },
 ];
 
 export function getService(slug: string): ServiceData | undefined {

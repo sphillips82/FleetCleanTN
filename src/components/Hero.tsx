@@ -16,6 +16,7 @@ export default function Hero() {
 
           <div className="hidden md:flex items-center gap-8">
             <a href="#services" className="hover:text-blue-400 transition-colors" aria-label="View our services">Services</a>
+            <a href="/service-areas/" className="hover:text-blue-400 transition-colors" aria-label="View our service areas">Service Areas</a>
             <a href="#about" className="hover:text-blue-400 transition-colors" aria-label="Learn about us">About</a>
             <a href="#contact" className="hover:text-blue-400 transition-colors" aria-label="Contact us">Contact</a>
             <a href="tel:+16292099274" className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 px-6 py-2.5 rounded-lg transition-colors font-medium" aria-label="Call FleetCleanTN at 629-209-9274">
@@ -51,6 +52,13 @@ export default function Hero() {
               Call Now
             </a>
           </div>
+
+          <nav aria-label="Quick navigation" className="sm:hidden flex flex-wrap gap-3 mb-8">
+            <a href="#services" className="text-sm bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white">Services</a>
+            <a href="/service-areas/" className="text-sm bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white">Service Areas</a>
+            <a href="#about" className="text-sm bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white">About</a>
+            <a href="#contact" className="text-sm bg-white/10 border border-white/20 rounded-lg px-4 py-2 text-white">Contact</a>
+          </nav>
 
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl">
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 text-center">

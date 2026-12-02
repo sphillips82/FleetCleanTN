@@ -60,7 +60,8 @@ export default function About() {
 
             <div className="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-100">
               <p className="text-gray-700 leading-relaxed">
-                <strong className="text-gray-900">Serving Nashville and surrounding areas:</strong> Murfreesboro, Franklin, Brentwood, Clarksville, Smyrna, Hendersonville, Lebanon, Gallatin, and Mount Juliet.
+                <strong className="text-gray-900">Serving Nashville and surrounding areas:</strong> Murfreesboro, Franklin, Brentwood, Clarksville, Smyrna, Hendersonville, Lebanon, Gallatin, and Mount Juliet.{' '}
+                <a href="/service-areas/" className="text-blue-600 hover:text-blue-700 underline">View our service areas</a>.
               </p>
             </div>
           </div>
