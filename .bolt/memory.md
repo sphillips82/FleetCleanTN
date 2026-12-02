@@ -86,3 +86,15 @@ Homepage (`/`) pre-renders correctly (~38KB content) — Phase 3 work is intact;
 5. Browser hydration check not possible in this environment — flag for manual verification after deploy.
 6. Direct-nav/refresh: trailing-slash static dirs match `_redirects` SPA fallback; confirm on host.
 7. Write Phase 4 completion report per spec.
+
+## Phase 4: Service pages — COMPLETE (Dec 2)
+
+- **Routing defect fixed**: `ServicePage.tsx` now receives `service` as a prop from `App.tsx` (static routes, no `useParams`/`Navigate`). Empty-body bug resolved; zero Navigate warnings during pre-render.
+- **Validation (validate.mjs, kept in repo)**: All 7 pages PASS — nonempty root (16.7–40.4 KB), unique H1, FAQs, unique title/meta desc, self-canonical, Service + BreadcrumbList JSON-LD (both blocks parse), phone/email CTAs, related links; homepage links to all 6 services.
+- **TypeScript**: No new errors. Six pre-existing TS6133 unused-import warnings (Footer, Hero, Services) — present before Phase 4, left untouched.
+- **Sitemap**: 7 canonical URLs; `/go` excluded. Direct-nav/refresh work via static dirs + `_redirects` SPA fallback.
+- **/go**: Now pre-rendered to `dist/go/index.html` with single `<meta name="robots" content="noindex, follow" />` (base index,follow tag stripped during that build to avoid duplicates). Removed from search indexing, still functional, still excluded from sitemap.
+- **404 behavior**: Unknown URLs fall back to SPA shell (homepage content) via `_redirects` `/* /index.html 200`. Not a true 404 — acceptable SPA convention; true 404s would require host-level config (flag for future if needed).
+- **Final build**: `npm run build` passes; all 8 pages pre-render; validate.mjs exits 0.
+- **Outstanding/limitations**: (1) Browser hydration + real-device testing not possible in this environment — verify after deploy. (2) Unknown URLs serve homepage HTML with 200 rather than HTTP 404. (3) Pre-existing unused-import warnings remain.
+- **NOT done (future phases)**: Do NOT publish from this session. Phase 5 city pages not started.

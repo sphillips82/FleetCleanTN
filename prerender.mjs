@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 // Routes to pre-render. Add future pages here (e.g. city pages in Phase 5).
-const routes = ['/', '/mobile-fleet-washing/', '/commercial-truck-washing/', '/trailer-washing/', '/bus-washing/', '/recurring-fleet-washing/', '/wastewater-reclaim/'];
+const routes = ['/', '/mobile-fleet-washing/', '/commercial-truck-washing/', '/trailer-washing/', '/bus-washing/', '/recurring-fleet-washing/', '/wastewater-reclaim/', '/go'];
 
 const vite = await createServer({
   server: { middlewareMode: true },
@@ -67,6 +67,14 @@ try {
     if (route === '/') {
       writeFileSync(new URL('./dist/index.html', import.meta.url), template);
       console.log('Pre-rendered / -> dist/index.html');
+    } else if (route === '/go') {
+      template = template
+        .replace(/<meta name="robots" content="[^"]*" \/>/, '')
+        .replace('</head>', '<meta name="robots" content="noindex, follow" /></head>');
+      const outPath = new URL('./dist/go/index.html', import.meta.url);
+      mkdirSync(dirname(outPath.pathname), { recursive: true });
+      writeFileSync(outPath, template);
+      console.log('Pre-rendered /go -> dist/go/index.html (noindex)');
     } else {
       const outPath = new URL(`./dist${route}index.html`, import.meta.url);
       mkdirSync(dirname(outPath.pathname), { recursive: true });
