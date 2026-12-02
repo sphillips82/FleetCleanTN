@@ -9,10 +9,11 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       {services.map((s) => (
-        <Route key={s.slug} path={`/${s.slug}`} element={<ServicePage />} />
+        <Route key={s.slug} path={`/${s.slug}`} element={<ServicePage service={s} />} />
       ))}
       <Route path="/go" element={<Go />} />
-      <Route path="*" element={<Home />} />    </Routes>
+      <Route path="*" element={<Home />} />
+    </Routes>
   );
 }
 

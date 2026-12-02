@@ -1,14 +1,10 @@
-import { useParams, Navigate } from 'react-router';
 import ServicePageTemplate from './ServicePageTemplate';
-import { getService } from '../data/services';
+import type { ServiceData } from '../data/services';
 
-export default function ServicePage() {
-  const { slug } = useParams<{ slug: string }>();
-  const service = slug ? getService(slug.replace(/\/$/, '')) : undefined;
+interface Props {
+  service: ServiceData;
+}
 
-  if (!service) {
-    return <Navigate to="/" replace />;
-  }
-
+export default function ServicePage({ service }: Props) {
   return <ServicePageTemplate service={service} />;
 }
