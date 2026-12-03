@@ -159,7 +159,15 @@ export default function ServicePageTemplate({ service }: Props) {
               {service.faqs.map((faq, i) => (
                 <div key={i} className="bg-white rounded-xl p-6 border border-gray-100">
                   <h3 className="font-semibold text-gray-900 mb-2">{faq.question}</h3>
-                  <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                  <p className="text-gray-600 leading-relaxed">
+                    {faq.answer}
+                    {faq.linkText && faq.linkTo && (
+                      <>
+                        {' '}
+                        <a href={faq.linkTo} className="text-blue-600 hover:text-blue-700 underline">{faq.linkText}</a>
+                      </>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>

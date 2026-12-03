@@ -1,6 +1,8 @@
 export interface ServiceFaq {
   question: string;
   answer: string;
+  linkText?: string;
+  linkTo?: string;
 }
 
 export interface ServiceData {
@@ -92,6 +94,23 @@ export const services: ServiceData[] = [
         question: 'How large a fleet do you work with?',
         answer:
           'We wash fleets of all sizes, from a handful of service vans up to large commercial operations. Fleet size and vehicle mix are worked into your quote.',
+      },
+      {
+        question: 'Can fleet washing be scheduled outside normal operating hours?',
+        answer:
+          'Usually, yes. Many of our customers choose early-morning, evening, or weekend washing so vehicles are clean and ready when routes start. We confirm timing during scheduling to fit your operation.',
+      },
+      {
+        question: 'What information do you need to provide a fleet washing quote?',
+        answer:
+          'Three things: roughly how many vehicles you run, the types of vehicles (trucks, trailers, vans, buses), and where they are parked. Call (629) 209-9274 or use the quote form and we will provide a free customized quote.',
+      },
+      {
+        question: 'Does Fleet Clean TN serve Nashville, Murfreesboro and Clarksville?',
+        answer:
+          'Yes. Nashville is our home market, and Murfreesboro and Clarksville are part of our established Middle Tennessee service range, along with surrounding communities.',
+        linkText: 'View our service areas',
+        linkTo: '/service-areas/',
       },
       {
         question: 'How do I request a mobile fleet washing quote?',

@@ -19,6 +19,8 @@ function Go() {
                 <img
                   src="/fleetclean_tn_vest_logo.png"
                   alt="Fleet Clean TN"
+                  width={128}
+                  height={128}
                   className="w-32 h-32 object-contain"
                 />
               </div>
@@ -43,6 +45,8 @@ function Go() {
                 <img
                   src="/cleanit_tn_logo_nbg.png"
                   alt="Clean It TN"
+                  width={128}
+                  height={128}
                   className="w-32 h-32 object-contain"
                 />
               </div>

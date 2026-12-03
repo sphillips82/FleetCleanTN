@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
           <div>
             <div className="mb-6">
-              <img src="/fleetcleantn(logo_no_backdrop).png" alt="FleetClean TN" className="h-24 w-auto object-contain" />
+              <img src="/fleetcleantn(logo_no_backdrop).png" alt="FleetClean TN" width={144} height={96} className="h-24 w-auto object-contain" />
             </div>
             <p className="text-gray-400 leading-relaxed">
               Locally owned, owner-operated fleet washing for Nashville businesses.
