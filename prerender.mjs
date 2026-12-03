@@ -135,6 +135,11 @@ try {
       template = template
         .replace(/<meta name="robots" content="[^"]*" \/>/, '')
         .replace('</head>', '<meta name="robots" content="noindex, follow" /></head>');
+      const goOut = new URL('./dist/go/index.html', import.meta.url);
+      mkdirSync(dirname(goOut.pathname), { recursive: true });
+      writeFileSync(goOut, template);
+      console.log('Pre-rendered /go -> dist/go/index.html (noindex)');
+      continue;
     } else {
       const service = services.find((s) => `/${s.slug}/` === route);
       const location = locations.find((l) => `/${l.slug}/` === route);
