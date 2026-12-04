@@ -47,6 +47,7 @@ for (const slug of serviceSlugs) {
     ['BreadcrumbList schema', html.includes('"BreadcrumbList"')],
     ['JSON-LD parses', schemas.length > 0 && schemasOk],
     ['phone CTA', root.includes('tel:+16292099274')],
+    ['quote CTA', root.includes('href="/#contact"')],
     ['email', root.includes('sales@getfleetcleantn.com')],
     ['related links >= 2', (root.match(/href="\/[a-z-]+\/"/g) || []).length >= 2],
   ];
@@ -80,6 +81,7 @@ for (const slug of locationSlugs) {
     ['BreadcrumbList schema', html.includes('"BreadcrumbList"')],
     ['JSON-LD parses', schemas.length > 0 && schemasOk],
     ['phone CTA', root.includes('tel:+16292099274')],
+    ['quote CTA', root.includes('href="/#contact"')],
     ['email', root.includes('sales@getfleetcleantn.com')],
     ['links to services', (root.match(/href="\/[a-z-]+\/"/g) || []).length >= 3],
     ['links to other locations', (root.match(/href="\/(nashville|murfreesboro|clarksville|service-areas)\//g) || []).length >= 2],
@@ -96,13 +98,14 @@ report('/service-areas/', [
   ['links all 3 locations', locationSlugs.every((s) => hub.includes('/' + s + '/'))],
   ['canonical', hub.includes('rel="canonical" href="https://fleetcleantn.com/service-areas/"')],
   ['phone CTA', hubRoot.includes('tel:+16292099274')],
+  ['quote CTA', hubRoot.includes('href="/#contact"')],
   ['JSON-LD parses', hubSchemas.length > 0 && hubSchemas.every((m) => { try { JSON.parse(m[1]); return true; } catch { return false; } })],
 ], hubRoot.length, hubSchemas.length);
 
 const go = readFileSync('dist/go/index.html', 'utf8');
 const goRobots = go.match(/<meta name="robots"[^>]*>/g) || [];
 report('/go', [
-  ['exists', !!go],
+  ['outreach page rendered', go.includes('Choose your cleaning service below')],
   ['single noindex', goRobots.length === 1 && goRobots[0].includes('noindex')],
 ], 0, 0);
 
@@ -113,6 +116,7 @@ report('/', [
   ['homepage H1', homeRoot.includes('Mobile Fleet Washing in')],
   ['homepage canonical', home.includes('rel="canonical" href="https://fleetcleantn.com/"')],
   ['GA4 tag', home.includes('G-ZWYVYT4261')],
+  ['quote form rendered', homeRoot.includes('id="contact"') && homeRoot.includes('<form')],
   ['links all 7 services', serviceSlugs.every((s) => home.includes('/' + s + '/'))],
   ['links service areas', home.includes('/service-areas/')],
 ], homeRoot.length, 0);
@@ -128,5 +132,14 @@ const smChecks = [
 ];
 if (smChecks.every(([, ok]) => ok)) console.log('PASS sitemap (' + urls.length + ' URLs)');
 else { failures++; console.log('FAIL sitemap: ' + smChecks.filter(([, ok]) => !ok).map(([n]) => n).join(', ')); }
+
+const notFound = readFileSync('dist/404.html', 'utf8');
+const redirectRules = readFileSync('dist/_redirects', 'utf8').trim().split('\n')
+  .map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+report('404.html', [
+  ['custom error page rendered', notFound.includes('>Page Not Found</h1>')],
+  ['www redirect before fallback', redirectRules[0]?.includes('https://www.fleetcleantn.com/*')],
+  ['404 fallback last', redirectRules.at(-1) === '/* /404.html 404'],
+], notFound.length, 0);
 
 process.exit(failures ? 1 : 0);

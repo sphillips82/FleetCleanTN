@@ -1,6 +1,5 @@
-# Netlify redirects file for SPA routing
-# Known routes resolve to their static files first; only truly unknown URLs fall through to the 404 page
-/* /404.html 404
-
 # Redirect www to non-www (SEO best practice)
 https://www.fleetcleantn.com/* https://fleetcleantn.com/:splat 301!
+
+# Static files take precedence. Only unknown paths fall through to the 404 page.
+/* /404.html 404
