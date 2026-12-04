@@ -134,12 +134,26 @@ if (smChecks.every(([, ok]) => ok)) console.log('PASS sitemap (' + urls.length +
 else { failures++; console.log('FAIL sitemap: ' + smChecks.filter(([, ok]) => !ok).map(([n]) => n).join(', ')); }
 
 const notFound = readFileSync('dist/404.html', 'utf8');
+const notFoundRobots = notFound.match(/<meta name="robots"[^>]*>/g) || [];
 const redirectRules = readFileSync('dist/_redirects', 'utf8').trim().split('\n')
   .map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
 report('404.html', [
   ['custom error page rendered', notFound.includes('>Page Not Found</h1>')],
+  ['single noindex directive', notFoundRobots.length === 1 && notFoundRobots[0].includes('noindex')],
   ['www redirect before fallback', redirectRules[0]?.includes('https://www.fleetcleantn.com/*')],
   ['404 fallback last', redirectRules.at(-1) === '/* /404.html 404'],
 ], notFound.length, 0);
+
+const hasFaqSchema = (html) => /"@type"\s*:\s*"FAQPage"/.test(html);
+const secondaryPages = expected.slice(1).map((route) => ({
+  route, html: readFileSync(`dist${route}index.html`, 'utf8'),
+}));
+report('page-specific metadata', [
+  ['FAQ schema only on the homepage', hasFaqSchema(home) &&
+    ![...secondaryPages.map(({ html }) => html), go, notFound].some(hasFaqSchema)],
+  ['secondary social URLs match their canonical routes', secondaryPages.every(({ route, html }) =>
+    html.includes(`name="twitter:url" content="https://fleetcleantn.com${route}"`) &&
+    html.includes(`property="og:url" content="https://fleetcleantn.com${route}"`))],
+], 0, 0);
 
 process.exit(failures ? 1 : 0);
