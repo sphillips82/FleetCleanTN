@@ -101,7 +101,8 @@ function applyMeta(template, route, meta) {
     .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${meta.metaDescription}" />`)
     .replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${SITE}${route}" />`)
     .replace(/<meta name="twitter:title" content=".*?" \/>/, `<meta name="twitter:title" content="${meta.title}" />`)
-    .replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${meta.metaDescription}" />`);
+    .replace(/<meta name="twitter:description" content=".*?" \/>/, `<meta name="twitter:description" content="${meta.metaDescription}" />`)
+    .replace(/<meta name="twitter:url" content=".*?" \/>/, `<meta name="twitter:url" content="${SITE}${route}" />`);
 
   const schema = buildSchema(route, meta);
   if (schema) {
@@ -120,10 +121,21 @@ try {
   if (!baseTemplate.includes('<div id="root"></div>')) {
     throw new Error('Root div not found in dist/index.html');
   }
+  // The shared business and website graph stays on secondary pages; the homepage FAQ does not.
+  const secondaryTemplate = baseTemplate.replace(
+    /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
+    (script, open, json, close) => {
+      const schema = JSON.parse(json);
+      if (!schema['@graph']?.some((item) => item['@type'] === 'FAQPage')) return script;
+      schema['@graph'] = schema['@graph'].filter((item) => item['@type'] !== 'FAQPage');
+      return `${open}${JSON.stringify(schema)}${close}`;
+    },
+  );
 
   for (const route of routes) {
     const html = render(route);
-    let template = baseTemplate.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    let template = (route === '/' ? baseTemplate : secondaryTemplate)
+      .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
     if (route === '/') {
       writeFileSync(new URL('./dist/index.html', import.meta.url), template);
@@ -167,10 +179,11 @@ try {
   // 404 page for unknown URLs (hosting serves this with HTTP 404 status)
   {
     const html = render('/this-page-does-not-exist');
-    let template = baseTemplate.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    let template = secondaryTemplate.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
     template = template
       .replace(/<title>.*?<\/title>/, '<title>Page Not Found | Fleet Clean TN</title>')
       .replace(/<meta name="description" content=".*?" \/>/, '<meta name="description" content="The requested page could not be found." />')
+      .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />')
       .replace(/<link rel="canonical" href=".*?" \/>/, '');
     const outPath = new URL('./dist/404.html', import.meta.url);
     writeFileSync(outPath, template);
