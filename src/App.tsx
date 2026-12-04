@@ -4,6 +4,7 @@ import ServicePage from './components/ServicePage';
 import LocationPage from './components/LocationPage';
 import ServiceAreas from './components/ServiceAreas';
 import Go from './components/Go';
+import NotFound from './components/NotFound';
 import { services } from './data/services';
 import { locations } from './data/locations';
 
@@ -19,7 +20,7 @@ function App() {
         <Route key={l.slug} path={`/${l.slug}`} element={<LocationPage location={l} />} />
       ))}
       <Route path="/go" element={<Go />} />
-      <Route path="*" element={<Home />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

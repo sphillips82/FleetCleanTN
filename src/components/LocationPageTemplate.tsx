@@ -13,7 +13,6 @@ export default function LocationPageTemplate({ location }: Props) {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const otherLocations = locations.filter((l) => l.slug !== location.slug);
   const relevantServices = services.filter((s) =>
     ['mobile-fleet-washing', 'recurring-fleet-washing', 'commercial-truck-washing'].includes(s.slug)
   );

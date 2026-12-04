@@ -1,4 +1,4 @@
-import { Truck, Droplets, Sparkles, Shield, Clock, MapPin } from 'lucide-react';
+import { Truck, Droplets, Clock, MapPin } from 'lucide-react';
 import { services } from '../data/services';
 
 const serviceLinks = services.map((s) => ({ slug: s.slug, label: s.navLabel }));

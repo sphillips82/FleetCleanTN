@@ -163,6 +163,19 @@ try {
     writeFileSync(outPath, template);
     console.log(`Pre-rendered ${route} -> dist${route}index.html`);
   }
+
+  // 404 page for unknown URLs (hosting serves this with HTTP 404 status)
+  {
+    const html = render('/this-page-does-not-exist');
+    let template = baseTemplate.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    template = template
+      .replace(/<title>.*?<\/title>/, '<title>Page Not Found | Fleet Clean TN</title>')
+      .replace(/<meta name="description" content=".*?" \/>/, '<meta name="description" content="The requested page could not be found." />')
+      .replace(/<link rel="canonical" href=".*?" \/>/, '');
+    const outPath = new URL('./dist/404.html', import.meta.url);
+    writeFileSync(outPath, template);
+    console.log('Pre-rendered 404 -> dist/404.html');
+  }
 } finally {
   await vite.close();
 }

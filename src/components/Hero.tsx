@@ -1,4 +1,4 @@
-import { Truck, Phone, Mail } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 export default function Hero() {
   const scrollToContact = () => {

@@ -1,4 +1,4 @@
-import { Truck, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import { services } from '../data/services';
 import { locations } from '../data/locations';
 
