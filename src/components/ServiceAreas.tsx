@@ -3,10 +3,6 @@ import { MapPin, Phone, ChevronRight } from 'lucide-react';
 import { locations } from '../data/locations';
 
 export default function ServiceAreas() {
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="min-h-screen bg-white">
       <header className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white">
@@ -94,12 +90,12 @@ export default function ServiceAreas() {
                 <Phone className="w-5 h-5" />
                 Call (629) 209-9274
               </a>
-              <button
-                onClick={scrollToContact}
+              <Link
+                to="/#contact"
                 className="bg-blue-700 hover:bg-blue-800 border border-blue-500 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
               >
                 Use the Quote Form
-              </button>
+              </Link>
             </div>
             <p className="text-blue-200 mt-6 text-sm">
               Or email <a href="mailto:sales@getfleetcleantn.com" className="underline hover:text-white">sales@getfleetcleantn.com</a>

@@ -25,7 +25,7 @@ export const locations: LocationData[] = [
     title: 'Fleet Washing Nashville TN | Mobile Commercial Fleet Cleaning | Fleet Clean TN',
     metaDescription:
       'Mobile fleet washing in Nashville, TN. Fleet Clean TN washes commercial trucks, trailers, vans and buses on-site at your Nashville-area facility. Free quote: (629) 209-9274.',
-    h1: 'Mobile Fleet Washing in Nashville, TN',
+    h1: 'Fleet Washing Services in Nashville, TN',
     intro: [
       'Fleet Clean TN is a locally owned, owner-operated fleet washing service based in the Nashville area. We bring our washing equipment to your yard, depot, or job site anywhere in Nashville and the surrounding communities, so your fleet never loses route time traveling to a wash bay.',
       'Nashville runs on businesses that move things — distribution centers along the interstate corridors, delivery and service fleets working neighborhoods from Bellevue to Hermitage, and contractors staging equipment across the city. We keep those fleets clean with one-time washes or scheduled recurring programs built around your dispatch calendar.',

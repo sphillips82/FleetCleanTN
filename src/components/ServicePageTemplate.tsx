@@ -8,10 +8,6 @@ interface Props {
 }
 
 export default function ServicePageTemplate({ service }: Props) {
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
@@ -62,12 +58,12 @@ export default function ServicePageTemplate({ service }: Props) {
             {service.schemaDescription}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button
-              onClick={scrollToContact}
+            <Link
+              to="/#contact"
               className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all hover:scale-105 shadow-lg shadow-blue-600/50"
             >
               Request a Free Quote
-            </button>
+            </Link>
             <a
               href="tel:+16292099274"
               className="bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all flex items-center justify-center gap-2"
@@ -210,12 +206,12 @@ export default function ServicePageTemplate({ service }: Props) {
                 <Phone className="w-5 h-5" />
                 Call (629) 209-9274
               </a>
-              <button
-                onClick={scrollToContact}
+              <Link
+                to="/#contact"
                 className="bg-blue-700 hover:bg-blue-800 border border-blue-500 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
               >
                 Use the Quote Form
-              </button>
+              </Link>
             </div>
             <p className="text-blue-200 mt-6 text-sm">
               Or email <a href="mailto:sales@getfleetcleantn.com" className="underline hover:text-white">sales@getfleetcleantn.com</a>

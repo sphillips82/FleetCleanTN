@@ -22,7 +22,7 @@ export default function Footer() {
             <h3 className="text-white font-bold text-lg mb-6">Quick Links</h3>
             <ul className="space-y-3">
               <li>
-                <a href="#services" className="hover:text-blue-400 transition-colors">
+                <a href="/#services" className="hover:text-blue-400 transition-colors">
                   Services
                 </a>
               </li>
@@ -32,17 +32,17 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-blue-400 transition-colors">
+                <a href="/#about" className="hover:text-blue-400 transition-colors">
                   About Us
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-blue-400 transition-colors">
+                <a href="/#contact" className="hover:text-blue-400 transition-colors">
                   Get Quote
                 </a>
               </li>
               <li>
-                <a href="#contact" className="hover:text-blue-400 transition-colors">
+                <a href="/#contact" className="hover:text-blue-400 transition-colors">
                   Contact
                 </a>
               </li>
@@ -115,12 +115,8 @@ export default function Footer() {
               © {currentYear} FleetCleanTN. Locally Owned & Operated. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm">
-              <a href="#" className="hover:text-blue-400 transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-blue-400 transition-colors">
-                Terms of Service
-              </a>
+              <span className="text-gray-500">Privacy Policy (pending)</span>
+              <span className="text-gray-500">Terms of Service (pending)</span>
             </div>
           </div>
         </div>
